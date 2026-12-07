@@ -25,13 +25,14 @@
 			<img src="{{ asset('img/optimized/' ~ name ~ '-640.webp') }}"
 				srcset="{{ asset('img/optimized/' ~ name ~ '-640.webp') }} 640w, {{ asset('img/optimized/' ~ name ~ '-1200.webp') }} 1200w"
 				sizes="(min-width: 768px) 960px, 100vw"
+				alt="{{ item.title|striptags }}"
 				width="516" height="640" {{ isFirstSection ? 'fetchpriority="high"' : 'loading="lazy"' }} class="w-full h-[640px] object-cover">
 
 			<div class="flex flex-row items-center justify-center space-x-6">
 				{% for file in item.files %}
 					{% if loop.index0 != 0 %}
 						{% set name = file.filename_disk|split('.')|first %}
-						<img src="{{ asset('img/optimized/' ~ name ~ '-200.webp') }}" width="84" height="56" {{ isFirstSection ? '' : 'loading="lazy"' }} class="w-full h-14 object-cover">
+						<img src="{{ asset('img/optimized/' ~ name ~ '-200.webp') }}" alt="{{ item.title|striptags }}, photo {{ loop.index }}" width="84" height="56" {{ isFirstSection ? '' : 'loading="lazy"' }} class="w-full h-14 object-cover">
 					{% endif%}
 				{% endfor%}
 			</div>
