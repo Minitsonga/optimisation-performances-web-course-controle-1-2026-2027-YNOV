@@ -10,6 +10,8 @@
 		<h2 class="text-xl text-center">Ici gravitent les guitares Boissières qui ont changé d'orbite</h2>
 	</section>
 	{% for item in carousel %}
+	{# La première section est visible à l'arrivée : ses images ne sont pas différées #}
+	{% set isFirstSection = loop.first %}
 	<section class="flex flex-row items-center justify-between w-full">
 		<div class="flex flex-col items-center justify-center space-y-6 w-5/12">
 			<h2 class="text-4xl uppercase">{{item.title | raw}}</h2>
@@ -21,13 +23,13 @@
 			<img src="{{ asset('img/optimized/' ~ name ~ '-640.webp') }}"
 				srcset="{{ asset('img/optimized/' ~ name ~ '-640.webp') }} 640w, {{ asset('img/optimized/' ~ name ~ '-1200.webp') }} 1200w"
 				sizes="(min-width: 768px) 960px, 100vw"
-				width="516" height="640" class="w-full h-[640px] object-cover">
+				width="516" height="640" {{ isFirstSection ? 'fetchpriority="high"' : 'loading="lazy"' }} class="w-full h-[640px] object-cover">
 
 			<div class="flex flex-row items-center justify-center space-x-6">
 				{% for file in item.files %}
 					{% if loop.index0 != 0 %}
 						{% set name = file.filename_disk|split('.')|first %}
-						<img src="{{ asset('img/optimized/' ~ name ~ '-200.webp') }}" width="84" height="56" class="w-full h-14 object-cover">
+						<img src="{{ asset('img/optimized/' ~ name ~ '-200.webp') }}" width="84" height="56" {{ isFirstSection ? '' : 'loading="lazy"' }} class="w-full h-14 object-cover">
 					{% endif%}
 				{% endfor%}
 			</div>
