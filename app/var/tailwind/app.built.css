@@ -578,12 +578,12 @@ video {
   display: none;
 }
 
-.h-\[640px\] {
-  height: 640px;
+.h-14 {
+  height: 3.5rem;
 }
 
-.max-h-14 {
-  max-height: 3.5rem;
+.h-\[640px\] {
+  height: 640px;
 }
 
 .w-11\/12 {
